@@ -1,20 +1,5 @@
 [
   {
-    "id": 1795721529698,
-    "name": "RAMA",
-    "price": "230ل.س",
-    "desc": "راما لديكم لا خوف عليكم",
-    "colors": [
-      "أحمر مخملي",
-      "وردي دافئ",
-      "كريمي",
-      "أبيض"
-    ],
-    "images": [
-      "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=600&q=80"
-    ]
-  },
-  {
     "id": 1797617229677,
     "name": "Viola",
     "price": "78",
