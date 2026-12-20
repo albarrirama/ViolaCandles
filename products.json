@@ -1,9 +1,54 @@
 [
   {
-    "id": 1797794430595,
+    "id": 1,
+    "name": "شمعة الوردة المخملية (Velvet Rose)",
+    "price": "45,000 ل.س",
+    "desc": "شمعة يدوية بتفاصيل بتلات الورد الدافئة، مثالية للهدايا وتزيين الطاولات. مدة الاشتعال: 25 ساعة.",
+    "colors": [
+      "أحمر مخملي",
+      "وردي ناعم",
+      "كريمي"
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1572726729207-a78d6feb18d7?auto=format&fit=crop&w=600&q=80"
+    ]
+  },
+  {
+    "id": 1795721529698,
+    "name": "RAMA",
+    "price": "230ل.س",
+    "desc": "راما لديكم لا خوف عليكم",
+    "colors": [
+      "أحمر مخملي",
+      "وردي دافئ",
+      "كريمي",
+      "أبيض"
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=600&q=80"
+    ]
+  },
+  {
+    "id": 1797617229677,
+    "name": "Viola",
+    "price": "78",
+    "desc": "7tg",
+    "colors": [
+      "أحمر مخملي",
+      "وردي دافئ",
+      "كريمي",
+      "أبيض"
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=600&q=80"
+    ]
+  },
+  {
+    "id": 1797794567766,
     "name": "شمعة جوري قلب",
-    "price": "١٠٠ ليرة",
-    "desc": "قياس صغير",
+    "price": "٥٠ ليرة",
+    "desc": "شمعة بشكل وردة جوري قياس صغير",
     "colors": [
       "جميع الألوان"
     ],
