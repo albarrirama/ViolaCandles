@@ -167,6 +167,91 @@
         }
     </style>
 </head>
+<div id="adminModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:9999; align-items:center; justify-content:center;">
+  <div style="background:#fff; padding:20px; border-radius:12px; width:90%; max-width:380px; direction:rtl; text-align:right;">
+    <h3 style="margin-top:0;">دخول الإدارة</h3>
+    <input id="adminPasswordInput" type="password" placeholder="كلمة سر الإدارة" style="width:100%; padding:10px; margin-bottom:10px; box-sizing:border-box;">
+    <div style="display:flex; gap:8px;">
+      <button id="adminLoginBtn" type="button" style="flex:1; padding:10px; cursor:pointer;">دخول</button>
+      <button id="adminCloseBtn" type="button" style="padding:10px; cursor:pointer;">إغلاق</button>
+    </div>
+    <p id="adminStatusMsg" style="margin-top:10px; font-size:14px;"></p>
+  </div>
+</div>
+
+<div id="adminPanel" style="display:none; position:fixed; inset:0; background:#fff; z-index:10000; padding:24px; overflow:auto; direction:rtl; text-align:right;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+    <h2 style="margin:0;">لوحة الإدارة</h2>
+    <button id="adminLogoutBtn" type="button" style="padding:8px 14px; cursor:pointer;">خروج</button>
+  </div>
+  <p>تم التحقق بنجاح عبر الـ Worker. هون بتكون أدوات إضافة وتعديل وحذف المنتجات.</p>
+</div>
+
+<script>
+(() => {
+  const WORKER_URL = "https://viola-admin-api.albarrirama.workers.dev";
+  const logo = document.getElementById("violaLogo") || document.querySelector("header .logo, header a, header img");
+  const modal = document.getElementById("adminModal");
+  const panel = document.getElementById("adminPanel");
+  const statusEl = document.getElementById("adminStatusMsg");
+  const passInput = document.getElementById("adminPasswordInput");
+
+  let tapCount = 0;
+  let tapTimer = null;
+
+  function openModal() {
+    if (!modal) return;
+    modal.style.display = "flex";
+    statusEl.textContent = "";
+    passInput.value = "";
+    passInput.focus();
+  }
+
+  function closeModal() {
+    if (modal) modal.style.display = "none";
+  }
+
+  logo?.addEventListener("click", () => {
+    tapCount += 1;
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => { tapCount = 0; }, 1800);
+    if (tapCount >= 6) {
+      tapCount = 0;
+      openModal();
+    }
+  });
+
+  document.getElementById("adminCloseBtn")?.addEventListener("click", closeModal);
+  document.getElementById("adminLogoutBtn")?.addEventListener("click", () => {
+    if (panel) panel.style.display = "none";
+  });
+
+  document.getElementById("adminLoginBtn")?.addEventListener("click", async () => {
+    const password = passInput.value || "";
+    if (!password) {
+      statusEl.textContent = "اكتبي كلمة السر أولاً.";
+      return;
+    }
+    statusEl.textContent = "جاري التحقق...";
+    try {
+      const res = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "verify", password })
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        closeModal();
+        if (panel) panel.style.display = "block";
+      } else {
+        statusEl.textContent = data.error || "كلمة السر غير صحيحة.";
+      }
+    } catch {
+      statusEl.textContent = "تعذر الاتصال بالخادم.";
+    }
+  });
+})();
+</script>
 <body>
 
     <header>
