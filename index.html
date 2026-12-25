@@ -531,8 +531,8 @@
             const scent = document.getElementById('scentSelect').value;
             const delivery = document.getElementById('deliverySelect').value || 'غير محدد';
             const qty = document.getElementById('qtyInput').value;
-            const msg = `مرحباً متجر فيولا 🌸%0Aأرغب بحجز الطلب التالي:%0A- المنتج: *${currentProduct.name}*%0A- اللون: *${color}*%0A- الرائحة: *${scent}*%0A- الكمية: *${qty}*%0A- الاستلام/التوصيل: *${delivery}*%0A- السعر الإفرادي: ${currentProduct.price}`;
-            window.open(`https://wa.me/${storeData.whatsapp}?text=${msg}`, '_blank');
+        const encodedMsg = encodeURIComponent(msg);  
+            window.open(`https://wa.me/963959580192?text=${msg}`, '_blank');
         }
 
         function orderWholesale() {
@@ -833,8 +833,8 @@ if (brandTitleEl) {
             brandTapCount = 0;
         }, 2000);
     });
-}      
+} 
+ }     
     </script>
 </body>
 </html>
-        
