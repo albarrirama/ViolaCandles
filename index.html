@@ -249,12 +249,15 @@
         </div>
     </div>
 
-    <footer id="contact">
-        <h3>فيولا للشموع اليدوية - Viola Candles</h3>
-        <p id="footerLocation" style="font-size: 0.95rem; margin-top: 8px; opacity: 0.9;"></p>
-        <div class="social-links" id="socialLinksContainer"></div>
-        <button class="admin-trigger"style="display:none;" onclick="openAdminLogin()">🔒 إدارة المتجر (للمالك حصراً)</button>
-    </footer>
+   <p id="footerLocation" style="font-size: 0.95rem; margin-top: 8px; opacity: 0.9;">
+  دمشق - سوريا
+</p>
+<div class="social-links" id="socialLinksContainer">
+  <a class="social-btn" href="https://wa.me/963959580192" target="_blank" rel="noopener">واتساب الطلبات</a>
+  <a class="social-btn" href="https://chat.whatsapp.com/BqQPPP6yIKWFQx7zjvQevK?s=cl&p=a&iam=2" target="_blank" rel="noopener">مجموعة واتساب</a>
+  <a class="social-btn" href="https://www.instagram.com/violla_candles/" target="_blank" rel="noopener">إنستغرام</a>
+  <a class="social-btn" href="https://www.facebook.com/share/1AWTNyRH56/" target="_blank" rel="noopener">فيسبوك</a>
+</div> 
 
     <!-- لوحة تحكم المالك -->
     <div class="admin-panel" id="adminPanel">
@@ -483,15 +486,15 @@
             if (storeData.mapUrl) {
                 locHtml += ` — <a href="${storeData.mapUrl}" target="_blank" style="color: #FFD1D8; text-decoration: underline;">عرض على الخريطة</a>`;
             }
-            document.getElementById('footerLocation').innerHTML = locHtml;
+          //  document.getElementById('footerLocation').innerHTML = locHtml;
 
             const socialDiv = document.getElementById('socialLinksContainer');
-            socialDiv.innerHTML = '';
+          //  socialDiv.innerHTML = '';
             if (storeData.instagram) socialDiv.innerHTML += `<a href="${storeData.instagram}" target="_blank" class="social-btn">إنستغرام Instagram</a>`;
-            if (storeData.facebook) socialDiv.innerHTML += `<a href="${storeData.facebook}" target="_blank" class="social-btn">فيسبوك Facebook</a>`;
-            if (storeData.telegram) socialDiv.innerHTML += `<a href="${storeData.telegram}" target="_blank" class="social-btn">تلغرام Telegram</a>`;
-            socialDiv.innerHTML += `<a href="https://wa.me/${storeData.whatsapp}" target="_blank" class="social-btn">واتساب WhatsApp</a>`;
-        }
+          //  if (storeData.facebook) socialDiv.innerHTML += `<a href="${storeData.facebook}" target="_blank" class="social-btn">فيسبوك Facebook</a>`;
+         //   if (storeData.telegram) socialDiv.innerHTML += `<a href="${storeData.telegram}" target="_blank" class="social-btn">تلغرام Telegram</a>`;
+          //  socialDiv.innerHTML += `<a href="https://wa.me/${storeData.whatsapp}" target="_blank" class="social-btn">واتساب WhatsApp</a>`;
+       // }
 
         function openModal(id) {
             currentProduct = storeData.products.find(p => p.id === id);
