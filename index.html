@@ -473,7 +473,7 @@
            ( storeData.products||[]).forEach(p => {
                 grid.innerHTML += `
                     <div class="product-card">
-                        <img src="${p.images[0] || ''}" alt="${p.name}" class="product-img" onclick="openModal(${p.id})">
+<img src="${(p.images && p.images[0]) || ''}" alt="${p.name}" class="product-img" onclick="openModal(${p.id})">
                         <div class="product-info">
                             <div class="product-title">${p.name}</div>
                             <div class="product-price">${p.price}</div>
