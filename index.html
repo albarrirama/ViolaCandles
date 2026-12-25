@@ -252,6 +252,7 @@
   });
 })();
 </script>
+    
 <body>
 
     <header>
@@ -921,6 +922,66 @@ if (brandTitleEl) {
     });
 } 
  }     
+        <div id="adminModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;">
+  <div style="background:#fff;padding:20px;border-radius:10px;width:90%;max-width:340px;text-align:center;">
+    <h3 style="margin-top:0;">دخول الإدارة</h3>
+    <input id="adminPassInput" type="password" placeholder="كلمة السر" style="width:100%;padding:8px;margin-bottom:10px;box-sizing:border-box;">
+    <button id="adminSubmitBtn" type="button">دخول</button>
+    <button id="adminCancelBtn" type="button">إلغاء</button>
+    <div id="adminStatus" style="margin-top:8px;font-size:13px;"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const WORKER_URL = "https://viola-admin-api.workers.dev";
+  const logo = document.getElementById("brandTitle");
+  const modal = document.getElementById("adminModal");
+  const panel = document.getElementById("adminPanel");
+  const input = document.getElementById("adminPassInput");
+  const statusEl = document.getElementById("adminStatus");
+  let clicks = 0, timer;
+
+  if (logo && modal) {
+    logo.addEventListener("click", () => {
+      clicks++;
+      clearTimeout(timer);
+      timer = setTimeout(() => (clicks = 0), 1500);
+      if (clicks >= 6) {
+        clicks = 0;
+        statusEl.textContent = "";
+        input.value = "";
+        modal.style.display = "flex";
+        input.focus();
+      }
+    });
+  }
+
+  document.getElementById("adminCancelBtn")?.addEventListener("click", () => {
+    modal.style.display = "none";
+  });
+
+  document.getElementById("adminSubmitBtn")?.addEventListener("click", async () => {
+    const password = input.value;
+    statusEl.textContent = "جاري التحقق...";
+    try {
+      const res = await fetch(WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "verify", password })
+      });
+      const data = await res.json();
+      if (res.ok && data.ok) {
+        modal.style.display = "none";
+        if (panel) panel.style.display = "block";
+      } else {
+        statusEl.textContent = data.error || "كلمة السر غير صحيحة";
+      }
+    } catch {
+      statusEl.textContent = "تعذر الاتصال بالخادم";
+    }
+  });
+})();
     </script>
 </body>
 </html>
