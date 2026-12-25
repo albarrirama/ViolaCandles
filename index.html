@@ -405,27 +405,25 @@
         </div>
     </div>
 
-    <script id="storeDataScript">
-        // البيانات الافتراضية للمتجر (تُحدّث تلقائياً عند التصدير)
-        let storeData = {
-            password: "viola2026",
-            whatsapp: "963900000000",
-            location: "سوريا - دمشق | شحن وتوصيل لكافة المحافظات",
-            mapUrl: "",
-            instagram: "https://instagram.com",
-            facebook: "https://facebook.com",
-            telegram: "https://t.me",
-            services: {
-                localDelivery: true,
-                shipping: true,
-                pickup: true,
-                wholesale: true
-            },
-                
-        }
-        {
-     products: []  
-        };
+ <script id="storeDataScript">
+  // البيانات الافتراضية للمتجر (تُحدّث تلقائياً عند التصدير)
+  let storeData = {
+    password: "viola2026",
+    whatsapp: "963900000000",
+    location: "سوريا - دمشق | شحن وتوصيل لكافة المحافظات",
+    mapUrl: "",
+    instagram: "https://instagram.com",
+    facebook: "https://facebook.com",
+    telegram: "https://t.me",
+    services: {
+      localDelivery: true,
+      shipping: true,
+      pickup: true,
+      wholesale: true
+    },
+    products: []
+  };
+</script>  
 
     </script>
 
@@ -824,6 +822,7 @@ if (brandTitleEl) {
         clearTimeout(brandTapTimer);
 
         if (brandTapCount >= 6) {
+            
             brandTapCount = 0;
             if (typeof openAdminLogin === "function") {
                 openAdminLogin();
