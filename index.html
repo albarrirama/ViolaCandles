@@ -184,13 +184,13 @@
     <h2 style="margin:0;">لوحة الإدارة</h2>
     <button id="adminLogoutBtn" type="button" style="padding:8px 14px; cursor:pointer;">خروج</button>
   </div>
-  <p>تم التحقق بنجاح عبر الـ Worker. هون بتكون أدوات إضافة وتعديل وحذف المنتجات.</p>
+  <p>هون بتكون أدوات إضافة وتعديل وحذف المنتجات. تم التحقق بنجاح عبر Worker.</p>
 </div>
 
 <script>
 (() => {
   const WORKER_URL = "https://viola-admin-api.albarrirama.workers.dev";
-  const logo = document.getElementById("violaLogo") || document.querySelector("header .logo, header a, header img");
+  const logo = document.getElementById("brandTitle") || document.querySelector("header .logo, header a, header img");
   const modal = document.getElementById("adminModal");
   const panel = document.getElementById("adminPanel");
   const statusEl = document.getElementById("adminStatusMsg");
@@ -213,7 +213,7 @@
 
   logo?.addEventListener("click", () => {
     tapCount += 1;
-    clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => { tapCount = 0; }, 3500);
     tapTimer = setTimeout(() => { tapCount = 0; }, 1800);
     if (tapCount >= 6) {
       tapCount = 0;
@@ -252,7 +252,6 @@
   });
 })();
 </script>
-    
 <body>
 
     <header>
@@ -270,7 +269,7 @@
         <a href="#products" class="btn-main">استكشف شموع فيولا</a>
     </section>
 
-    <!-- شريط خدمات الشحن والتوصيل الديناميكي -->
+   <!-- شريط خدمات الشحن والتوصيل الديناميكي --> 
     <div class="services-bar" id="servicesBar"></div>
 
     <div class="container" id="products">
@@ -288,7 +287,7 @@
         </div>
     </div>
 
-    <!-- نافذة تفاصيل المنتج -->
+    <-- نافذة تفاصيل المنتج --!>
     <div class="modal" id="productModal">
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal()">✕</button>
@@ -347,7 +346,7 @@
   <a class="social-btn" href="https://www.facebook.com/share/1AWTNyRH56/" target="_blank" rel="noopener">فيسبوك</a>
 </div> 
 
-    <!-- لوحة تحكم المالك -->
+    <-- لوحة تحكم المالك --!>
     <div class="admin-panel" id="adminPanel">
         <div class="admin-container">
             <div class="admin-header">
@@ -361,7 +360,7 @@
                 <button class="tab-btn" onclick="switchTab('tabContact', this)">📍 الهاتف والموقع والروابط</button>
             </div>
 
-            <!-- تبويب 1: إدارة المنتجات -->
+            <-- تبويب 1: إدارة المنتجات --!>
             <div id="tabProducts" class="admin-section active">
                 <h3 style="margin-bottom: 12px; color: var(--primary);">إضافة شمعة جديدة</h3>
                 <div style="background: var(--bg-light); padding: 15px; border-radius: 12px; margin-bottom: 20px;">
@@ -396,7 +395,7 @@
                 <div id="adminProductsList"></div>
             </div>
 
-            <!-- تبويب 2: مفاتيح خدمات التوصيل والشحن -->
+            <-- تبويب 2: مفاتيح خدمات التوصيل والشحن --!>
             <div id="tabServices" class="admin-section">
                 <h3 style="margin-bottom: 15px; color: var(--primary);">التحكم بخدمات التوصيل والشحن</h3>
                 
@@ -447,7 +446,7 @@
                 <button class="btn-save" onclick="saveSettings()">حفظ حالة المفاتيح</button>
             </div>
 
-            <!-- تبويب 3: الهاتف والموقع والروابط -->
+            <-- تبويب 3: الهاتف والموقع والروابط --!>
             <div id="tabContact" class="admin-section">
                 <h3 style="margin-bottom: 15px; color: var(--primary);">إعدادات التواصل والموقع والأمان</h3>
                 
@@ -483,7 +482,7 @@
                 <button class="btn-save" onclick="saveSettings()">حفظ الإعدادات</button>
             </div>
 
-            <!-- شريط حفظ وتصدير النسخة النهائية -->
+            <-- شريط حفظ وتصدير النسخة النهائية --!>
             <div style="margin-top: 25px; padding-top: 15px; border-top: 2px solid var(--bg-light); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
                 <span style="font-size: 0.85rem; color: var(--text-muted);">لحفظ تعديلاتك بشكل دائم ومشاركتها مع الزبائن:</span>
                 <button class="btn-export" onclick="exportUpdatedHTML()">💾 تنزيل نسخة المتجر المحدّثة (index.html)</button>
@@ -495,7 +494,7 @@
   // البيانات الافتراضية للمتجر (تُحدّث تلقائياً عند التصدير)
   let storeData = {
     password: "viola2026",
-    whatsapp: "963900000000",
+    whatsapp: "+963959580192",
     location: "سوريا - دمشق | شحن وتوصيل لكافة المحافظات",
     mapUrl: "",
     instagram: "https://instagram.com",
@@ -509,10 +508,7 @@
     },
     products: []
   };
-</script>  
-
-    </script>
-
+</script> 
     <script>
         // تحميل البيانات المحفوظة في المتصفح إن وجدت
         const saved = localStorage.getItem('violaStoreData_v2');
@@ -583,7 +579,7 @@
        // }
 
         function openModal(id) {
-            currentProduct = storeData.products.find(p => p.id === id);
+      if(!currentProduct) return;     
             document.getElementById('modalTitle').innerText = currentProduct.name;
             document.getElementById('modalPrice').innerText = currentProduct.price;
             document.getElementById('modalDesc').innerText = currentProduct.desc;
@@ -597,7 +593,7 @@
 
             const thumbsDiv = document.getElementById('modalThumbs');
             thumbsDiv.innerHTML = '';
-            currentProduct.images.forEach((imgUrl, index) => {
+            (currentProduct.images||[]).forEach((imgUrl, index)=>{
                 thumbsDiv.innerHTML += `<img src="${imgUrl}" class="thumb ${index === 0 ? 'active' : ''}" onclick="changeMainImg('${imgUrl}', this)">`;
             });
 
@@ -617,13 +613,17 @@
             const scent = document.getElementById('scentSelect').value;
             const delivery = document.getElementById('deliverySelect').value || 'غير محدد';
             const qty = document.getElementById('qtyInput').value;
-        const encodedMsg = encodeURIComponent(msg);  
-            window.open(`https://wa.me/963959580192?text=${msg}`, '_blank');
+       const name = currentProduct ? currentProduct.name : 'منتج';
+    const price = currentProduct ? currentProduct.price : '';
+
+    const msg =` مرحباً متجر فيولا، أرغب بطلب:\n- المنتج: ${name}\n- السعر: ${price}\n- اللون: ${color}\n- الرائحة: ${scent}\n- الكمية: ${qty}\n- التوصيل: ${delivery}`;
+    const encodedMsg = encodeURIComponent(msg);
+    window.open(`https://wa.me/963959580192?text=${encodedMsg}`, '_blank');
         }
 
         function orderWholesale() {
-            const msg = `مرحباً متجر فيولا 🌸%0Aأرغب بالاستفسار عن أسعار التوريد والجملة وتوزيعات المناسبات.`;
-            window.open(`https://wa.me/${storeData.whatsapp}?text=${msg}`, '_blank');
+            const msg = encodeURIComponent('مرحباً متجر فيولا، أرغب بالاستفسار عن أسعار التوريد والجملة وتوزيعات المناسبات.');
+            window.open(`https://wa.me/963959580192${storeData.whatsapp}?text=${msg}`, '_blank');
         }
 
         /* ================= وظائف لوحة تحكم المالك ================= */
@@ -665,11 +665,11 @@ async function openAdminLogin() {
             btn.classList.add('active');
         }
 
-        function loadAdminData() {
-            document.getElementById('swLocalDelivery').checked = storeData.services.localDelivery;
-            document.getElementById('swShipping').checked = storeData.services.shipping;
-            document.getElementById('swPickup').checked = storeData.services.pickup;
-            document.getElementById('swWholesale').checked = storeData.services.wholesale;
+       const srv = storeData.services || {};
+    document.getElementById('swLocalDelivery').checked = !!srv.localDelivery;
+    document.getElementById('swShipping').checked = !!srv.shipping;
+    document.getElementById('swPickup').checked = !!srv.pickup;
+            document.getElementById('swWholesale').checked = !!srv.wholesale;
 
             document.getElementById('cfgWhatsapp').value = storeData.whatsapp;
             document.getElementById('cfgLocation').value = storeData.location;
@@ -690,7 +690,7 @@ async function openAdminLogin() {
                     <div class="admin-product-item">
                         <div>
                             <strong>${p.name}</strong> — <span style="color: var(--primary);">${p.price}</span>
-                            <br><small style="color: #777;">عدد الصور: ${p.images.length} | الألوان: ${(p.colors || []).join('، ')}</small>
+                            <br><small style="color: #777;">عدد الصور:${(p.images||[]).length} | الألوان: ${(p.colors || []).join('، ')}</small>
                         </div>
    <button class="btn-secondary" onclick="startEditProduct(${idx})">تعديل</button>
 <button class="btn-danger" onclick="deleteProduct(${idx})">حذف</button>                     
@@ -851,6 +851,7 @@ function cancelEditProduct() {
         }
 
         function saveSettings() {
+            storeData.services = storeData.services || {};
             storeData.services.localDelivery = document.getElementById('swLocalDelivery').checked;
             storeData.services.shipping = document.getElementById('swShipping').checked;
             storeData.services.pickup = document.getElementById('swPickup').checked;
@@ -893,6 +894,7 @@ fetch("./products.json?v=" + Date.now())
   .then(res => res.ok ? res.json() : Promise.reject(new Error("HTTP " + res.status)))
   .then(data => {
     if (Array.isArray(data) && typeof storeData !== "undefined") {
+        storeData = storeData || {};
       storeData.products = data;
       renderStore();
     }
@@ -920,68 +922,5 @@ if (brandTitleEl) {
             brandTapCount = 0;
         }, 2000);
     });
-} 
- }     
-        <div id="adminModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9999;align-items:center;justify-content:center;">
-  <div style="background:#fff;padding:20px;border-radius:10px;width:90%;max-width:340px;text-align:center;">
-    <h3 style="margin-top:0;">دخول الإدارة</h3>
-    <input id="adminPassInput" type="password" placeholder="كلمة السر" style="width:100%;padding:8px;margin-bottom:10px;box-sizing:border-box;">
-    <button id="adminSubmitBtn" type="button">دخول</button>
-    <button id="adminCancelBtn" type="button">إلغاء</button>
-    <div id="adminStatus" style="margin-top:8px;font-size:13px;"></div>
-  </div>
-</div>
 
-<script>
-(() => {
-  const WORKER_URL = "https://viola-admin-api.workers.dev";
-  const logo = document.getElementById("brandTitle");
-  const modal = document.getElementById("adminModal");
-  const panel = document.getElementById("adminPanel");
-  const input = document.getElementById("adminPassInput");
-  const statusEl = document.getElementById("adminStatus");
-  let clicks = 0, timer;
-
-  if (logo && modal) {
-    logo.addEventListener("click", () => {
-      clicks++;
-      clearTimeout(timer);
-      timer = setTimeout(() => (clicks = 0), 1500);
-      if (clicks >= 6) {
-        clicks = 0;
-        statusEl.textContent = "";
-        input.value = "";
-        modal.style.display = "flex";
-        input.focus();
-      }
-    });
-  }
-
-  document.getElementById("adminCancelBtn")?.addEventListener("click", () => {
-    modal.style.display = "none";
-  });
-
-  document.getElementById("adminSubmitBtn")?.addEventListener("click", async () => {
-    const password = input.value;
-    statusEl.textContent = "جاري التحقق...";
-    try {
-      const res = await fetch(WORKER_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action: "verify", password })
-      });
-      const data = await res.json();
-      if (res.ok && data.ok) {
-        modal.style.display = "none";
-        if (panel) panel.style.display = "block";
-      } else {
-        statusEl.textContent = data.error || "كلمة السر غير صحيحة";
-      }
-    } catch {
-      statusEl.textContent = "تعذر الاتصال بالخادم";
-    }
-  });
-})();
-    </script>
-</body>
-</html>
+}
