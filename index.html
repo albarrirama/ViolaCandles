@@ -213,12 +213,13 @@
 
   logo?.addEventListener("click", () => {
     tapCount += 1;
-    tapTimer = setTimeout(() => { tapCount = 0; }, 3500);
-    tapTimer = setTimeout(() => { tapCount = 0; }, 1800);
-    if (tapCount >= 6) {
-      tapCount = 0;
-      openModal();
-    }
+  clearTimeout(tapTimer);
+  tapTimer = setTimeout(() => { tapCount = 0; }, 2500);
+  if (tapCount >= 6) {
+    tapCount = 0;
+    clearTimeout(tapTimer);
+    openModal();
+  }
   });
 
   document.getElementById("adminCloseBtn")?.addEventListener("click", closeModal);
