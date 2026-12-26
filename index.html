@@ -183,8 +183,25 @@
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
     <h2 style="margin:0;">لوحة الإدارة</h2>
     <button id="adminLogoutBtn" type="button" style="padding:8px 14px; cursor:pointer;">خروج</button>
+
   </div>
-  <p>هون بتكون أدوات إضافة وتعديل وحذف المنتجات. تم التحقق بنجاح عبر Worker.</p>
+  <div id="adminFormBox" style="margin:12px 0; padding:12px; border:1px solid #ddd; border-radius:8px;">
+    <h3 id="adminFormTitle">إضافة منتج</h3>
+    <input type="hidden" id="editProductId">
+    <input type="text" id="prodName" placeholder="اسم المنتج" style="width:100%; margin:6px 0; padding:8px;">
+    <input type="number" id="prodPrice" placeholder="السعر" style="width:100%; margin:6px 0; padding:8px;">
+    <input type="number" id="prodQty" placeholder="الكمية" min="0" style="width:100%; margin:6px 0; padding:8px;">
+    <input type="text" id="prodCategory" placeholder="التصنيف / الرائحة (اختياري)" style="width:100%; margin:6px 0; padding:8px;">
+    <input type="text" id="prodImage" placeholder="رابط الصورة أو مسارها (اختياري)" style="width:100%; margin:6px 0; padding:8px;">
+    <img id="prodImagePreview" src="" alt="معاينة الصورة" style="display:none; max-width:160px; max-height:160px; object-fit:cover; border-radius:8px; margin:6px 0;">
+    <textarea id="prodDesc" placeholder="الوصف" style="width:100%; margin:6px 0; padding:8px;"></textarea>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+      <button type="button" id="saveProductBtn">إضافة</button>
+      <button type="button" id="cancelEditBtn" style="display:none;">إلغاء التعديل</button>
+    </div>
+  </div>
+
+  <div id="adminProductsList" style="margin-top:16px;"></div>
 </div>
 
 <script>
@@ -252,6 +269,135 @@
     }
   });
 })();
+(() => {
+  const WORKER_API = "https://viola-admin-api.albarrirama.workers.dev";
+  const DEFAULT_IMG = "images/default-candle.jpg";
+
+  const formTitle = document.getElementById("adminFormTitle");
+  const editIdEl = document.getElementById("editProductId");
+  const nameEl = document.getElementById("prodName");
+  const priceEl = document.getElementById("prodPrice");
+  const qtyEl = document.getElementById("prodQty");
+  const catEl = document.getElementById("prodCategory");
+  const imgEl = document.getElementById("prodImage");
+  const imgPreview = document.getElementById("prodImagePreview");
+  const descEl = document.getElementById("prodDesc");
+  const saveBtn = document.getElementById("saveProductBtn");
+  const cancelBtn = document.getElementById("cancelEditBtn");
+  const listEl = document.getElementById("adminProductsList");
+  const logoutBtn = document.getElementById("adminLogoutBtn");
+  const modalEl = document.getElementById("adminModal");
+  const panelEl = document.getElementById("adminPanel");
+
+  if (!saveBtn || !listEl) return;
+
+  function updatePreview() {
+    const val = (imgEl?.value || "").trim();
+    if (!imgPreview) return;
+    if (!val) {
+      imgPreview.style.display = "none";
+      imgPreview.src = "";
+      return;
+    }
+    imgPreview.src = val;
+    imgPreview.style.display = "block";
+  }
+
+  imgEl?.addEventListener("input", updatePreview);
+
+  function resetForm() {
+    if (editIdEl) editIdEl.value = "";
+    if (nameEl) nameEl.value = "";
+    if (priceEl) priceEl.value = "";
+    if (qtyEl) qtyEl.value = "";
+    if (catEl) catEl.value = "";
+    if (imgEl) imgEl.value = "";
+    if (descEl) descEl.value = "";
+    if (formTitle) formTitle.textContent = "إضافة منتج";
+    saveBtn.textContent = "إضافة";
+    if (cancelBtn) cancelBtn.style.display = "none";
+    updatePreview();
+  }
+
+  function startEdit(p) {
+    if (editIdEl) editIdEl.value = p.id ?? "";
+    if (nameEl) nameEl.value = p.name ?? "";
+    if (priceEl) priceEl.value = p.price ?? "";
+    if (qtyEl) qtyEl.value = p.quantity ?? p.qty ?? "";
+    if (catEl) catEl.value = p.category ?? "";
+    if (imgEl) imgEl.value = p.image ?? "";
+    if (descEl) descEl.value = p.description ?? "";
+    if (formTitle) formTitle.textContent = "تعديل المنتج";
+    saveBtn.textContent = "حفظ التعديل";
+    if (cancelBtn) cancelBtn.style.display = "inline-block";
+    updatePreview();
+  }
+
+  function renderList(products) {
+    listEl.innerHTML = "";
+    (products || []).forEach((p) => {
+      const row = document.createElement("div");
+      row.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px; border-bottom:1px solid #eee;";
+      row.innerHTML = <span>${p.name || ""} — ${p.price ?? ""} (الكمية: ${p.quantity ?? p.qty ?? 0})</span>;
+
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.textContent = "تعديل";
+      editBtn.addEventListener("click", () => startEdit(p));
+
+      row.appendChild(editBtn);
+      listEl.appendChild(row);
+    });
+  }
+
+  async function loadProducts() {
+    try {
+      const res = await fetch("products.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      renderList(Array.isArray(data) ? data : (data.products || []));
+    } catch (_) {}
+  }
+
+  saveBtn.addEventListener("click", async () => {
+    const id = (editIdEl?.value || "").trim();
+    const payload = {
+      id: id || undefined,
+      name: (nameEl?.value || "").trim(),
+      price: Number(priceEl?.value || 0),
+      quantity: Number(qtyEl?.value || 0),
+      category: (catEl?.value || "").trim(),
+      image: (imgEl?.value || "").trim() || DEFAULT_IMG,
+      description: (descEl?.value || "").trim()
+    };
+
+    if (!payload.name) return;
+
+    const method = id ? "PUT" : "POST";
+    const url = id ? `$WORKER_API}/products/${encodeURIComponent(id)}` : `${WORKER_API}/products`;
+ try {
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) return;
+      resetForm();
+      await loadProducts();
+    } catch (_) {}
+  });
+
+  cancelBtn?.addEventListener("click", resetForm);
+
+  logoutBtn?.addEventListener("click", () => {
+    resetForm();
+    if (panelEl) panelEl.style.display = "none";
+    if (modalEl) modalEl.style.display = "none";
+  });
+
+  loadProducts();
+})();   
 </script>
 <body>
 
