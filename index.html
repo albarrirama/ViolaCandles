@@ -397,7 +397,12 @@
   });
 
   loadProducts();
-})();   
+})();  
+ document.getElementById("brandTitle")?.addEventListener("click", (e) => {
+  e.preventDefault();
+  const modal = document.getElementById("adminModal");
+  if (modal) modal.style.display = "flex";
+});
 </script>
 <body>
 
