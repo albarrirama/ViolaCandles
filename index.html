@@ -338,7 +338,7 @@
     (products || []).forEach((p) => {
       const row = document.createElement("div");
       row.style.cssText = "display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px; border-bottom:1px solid #eee;";
-      row.innerHTML = <span>${p.name || ""} — ${p.price ?? ""} (الكمية: ${p.quantity ?? p.qty ?? 0})</span>;
+      row.innerHTML = `<span>${p.name || ""} — ${p.price ?? ""} (الكمية: ${p.quantity ?? p.qty ?? 0})</span>`;
 
       const editBtn = document.createElement("button");
       editBtn.type = "button";
