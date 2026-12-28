@@ -840,7 +840,7 @@ function orderWholesale() {
                 return;
             }
 
-            let images = urlsText ? urlsText.split("\n").map(u => normalizeImageUrl(u)).filter(Boolean) : [];
+            let images = urlsText ? urlsText.split("\n").map(u =>typeof normalizeImageUrl==="function"?normalizeImageUrl(u):u.trim()).filter(Boolean) : [];
             if (filesInput.files.length > 0) {
                 for (const file of filesInput.files) {
                     images.push(await toBase64(file));
