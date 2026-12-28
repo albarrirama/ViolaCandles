@@ -426,18 +426,18 @@
                     deliverySelect.innerHTML += `<option value="توصيل ضمن دمشق وريفها">توصيل ضمن دمشق وريفها</option>`;
                 }
                 if (srv.shipping) {
-                    servicesBar.innerHTML += <div class="service-badge"><span>🚚</span>(ينسق عبر واتساب) شحن لكافة المحافظات</div>;
+                    servicesBar.innerHTML += `<div class="service-badge"><span>🚚</span>(ينسق عبر واتساب) شحن لكافة المحافظات</div>`;
     deliverySelect.innerHTML += '<option value="شحن لكافة المحافظات (يُنسّق عبر واتساب)">شحن لكافة المحافظات (يُنسّق عبر واتساب)</option>';
                 
                 }
                 if (srv.pickup) {
-                    servicesBar.innerHTML += <div class="service-badge"><span>📍</span> استلام مباشر</div>;
-                    deliverySelect.innerHTML += <option value="استلام مباشر">استلام مباشر</option>;
+                    servicesBar.innerHTML += `<div class="service-badge"><span>📍</span> استلام مباشر</div>`;
+                    deliverySelect.innerHTML += `<option value="استلام مباشر">استلام مباشر</option>`;
                 }
                 const wholesaleBox = document.getElementById("wholesale");
                 const navWholesale = document.getElementById("navWholesale");
                 if (srv.wholesale) {
-                    servicesBar.innerHTML += <div class="service-badge"><span>🎁</span> توريد وجملة ومناسبات</div>;
+                    servicesBar.innerHTML += `<div class="service-badge"><span>🎁</span> توريد وجملة ومناسبات</div>`;
                     if (wholesaleBox) wholesaleBox.style.display = "block";
                     if (navWholesale) navWholesale.style.display = "inline";
                 } else {
@@ -552,10 +552,10 @@ const rawScent = (currentProduct.scent || "").trim();
 
 if (scentSelect) {
   if (rawScent) {
-    scentSelect.innerHTML = <option value="${rawScent}">${rawScent}</option>;
+    scentSelect.innerHTML = `<option value="${rawScent}">${rawScent}</option>`;
     if (scentGroup) scentGroup.style.display = "";
   } else {
-    scentSelect.innerHTML = <option value="بدون رائحة">بدون رائحة</option>;
+    scentSelect.innerHTML = `<option value="بدون رائحة">بدون رائحة</option>`;
     if (scentGroup) scentGroup.style.display = "";
   }
 }
