@@ -423,7 +423,7 @@
                 const srv = storeData.services || {};
                 if (srv.localDelivery) {
                     servicesBar.innerHTML += `<div class="service-badge"><span>🛵</span> توصيل سريع ضمن دمشق وريفها</div>`;
-                    deliverySelect.innerHTML += <option value="توصيل ضمن دمشق وريفها">توصيل ضمن دمشق وريفها</option>;
+                    deliverySelect.innerHTML += `<option value="توصيل ضمن دمشق وريفها">توصيل ضمن دمشق وريفها</option>`;
                 }
                 if (srv.shipping) {
                     servicesBar.innerHTML += <div class="service-badge"><span>🚚</span>(ينسق عبر واتساب) شحن لكافة المحافظات</div>;
