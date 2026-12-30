@@ -663,7 +663,7 @@ function orderWholesale() {
         });
 
         document.getElementById("adminLogoutBtn")?.addEventListener("click", () => {
-            resetProductForm();
+          if (typeof resetProductForm === "function") resetProductForm();  
             adminPanel.style.display = "none";
         });
 
