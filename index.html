@@ -944,8 +944,10 @@ function saveSettings() {
     console.error("loadProducts error:", err);
   }
 } 
-} 
-if (typeof loadProducts === "function") loadProducts();
+ }
+document.addEventListener("DOMContentLoaded", () => {
+  if (typeof loadProducts === "function") loadProducts();
+});
     </script>
 </body>
 </html>
