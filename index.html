@@ -925,35 +925,32 @@ function saveSettings() {
             link.click();
         }
 
-        async function loadProducts() {
-            renderStore();
-            try {
-                const res = await fetch(WORKER_URL+"/products", { cache: "no-store" });
-                if (res.ok) {
-                    const data = await res.json();
-                    const raw = Array.isArray(data) ? data : (data.products || []);
-                    if (raw.length) {
-                        storeData.products = raw.map(normalizeProduct);
-                        saveToLocal();
-                        renderStore();
-                        renderAdminProducts();
-                        return;
-                    }
-                }
-            } catch (_) {}
-
-            try {
-                const res = await fetch("./products.json?v="+Date.now(), { cache: "no-store" });
-                if (!res.ok) return;
-                const data = await res.json();
-                const raw = Array.isArray(data) ? data : (data.products || []);
-                storeData.products = raw.map(normalizeProduct);
-                renderStore();
-                renderAdminProducts();
-            } catch (_) {}
-        }
+  async function loadProducts() {
+  try {
+    const res = await fetch("./products.json?v=" + Date.now(), { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      const raw = Array.isArray(data) ? data : (data.products || []);
+      storeData.products = raw.map(normalizeProduct);
+      if (typeof saveToLocal === "function") saveToLocal();
+      renderStore();
+      if (typeof renderAdminProducts === "function") renderAdminProducts();
+      return;
     }
-     
+  } catch (_) {}
+
+  try {
+    const res = await fetch(WORKER_URL + "/products?v=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json();
+    const raw = Array.isArray(data) ? data : (data.products || []);
+    storeData.products = raw.map(normalizeProduct);
+    if (typeof saveToLocal === "function") saveToLocal();
+    renderStore();
+    if (typeof renderAdminProducts === "function") renderAdminProducts();
+  } catch (_) {}
+}  
+} 
 if (typeof loadProducts === "function") loadProducts();
     </script>
 </body>
