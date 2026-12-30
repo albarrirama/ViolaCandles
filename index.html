@@ -925,7 +925,7 @@ function saveSettings() {
             link.click();
         }
 
-   async function loadProducts() {
+  window.loadProducts = async function loadProducts() {
   try {
     const res = await fetch("./products.json?v=" + Date.now(), { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
@@ -933,7 +933,7 @@ function saveSettings() {
     const raw = Array.isArray(data) ? data : (data.products || []);
 
     window.storeData = window.storeData || {};
-    storeData.products = typeof normalizeProduct === "function"
+    window.storeData.products = typeof normalizeProduct === "function"
       ? raw.map(normalizeProduct)
       : raw;
 
@@ -943,9 +943,11 @@ function saveSettings() {
   } catch (err) {
     console.error("loadProducts error:", err);
   }
-} 
- }
+};
+
 document.addEventListener("DOMContentLoaded", () => {
+  if (typeof window.loadProducts === "function") window.loadProducts();
+});
   if (typeof loadProducts === "function") loadProducts();
 });
     </script>
