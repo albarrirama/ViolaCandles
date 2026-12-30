@@ -948,9 +948,37 @@ function saveSettings() {
 document.addEventListener("DOMContentLoaded", () => {
   if (typeof window.loadProducts === "function") window.loadProducts();
 });
-  if (typeof loadProducts === "function") loadProducts();
 };
     </script>
+ <script type="module">
+  async function loadProductsFallback() {
+    try {
+      const res = await fetch("./products.json?v=" + Date.now(), { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      const raw = Array.isArray(data) ? data : (data.products || []);
+
+      window.storeData = window.storeData || {};
+      window.storeData.products = typeof normalizeProduct === "function"
+        ? raw.map(normalizeProduct)
+        : raw;
+
+      if (typeof saveToLocal === "function") saveToLocal();
+      if (typeof renderStore === "function") renderStore();
+      if (typeof renderAdminProducts === "function") renderAdminProducts();
+    } catch (e) {
+      console.error("fallback loadProducts error:", e);
+    }
+  }
+
+  window.loadProducts = loadProductsFallback;
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadProductsFallback);
+  } else {
+    loadProductsFallback();
+  }
+</script>
 </body>
 </html>
 
