@@ -954,7 +954,7 @@ function saveSettings() {
         }
     }
      
-loadProducts();
+if (typeof loadProducts === "function") loadProducts();
     </script>
 </body>
 </html>
