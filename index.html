@@ -925,31 +925,25 @@ function saveSettings() {
             link.click();
         }
 
-  async function loadProducts() {
+   async function loadProducts() {
   try {
     const res = await fetch("./products.json?v=" + Date.now(), { cache: "no-store" });
-    if (res.ok) {
-      const data = await res.json();
-      const raw = Array.isArray(data) ? data : (data.products || []);
-      storeData.products = raw.map(normalizeProduct);
-      if (typeof saveToLocal === "function") saveToLocal();
-      renderStore();
-      if (typeof renderAdminProducts === "function") renderAdminProducts();
-      return;
-    }
-  } catch (_) {}
-
-  try {
-    const res = await fetch(WORKER_URL + "/products?v=" + Date.now(), { cache: "no-store" });
-    if (!res.ok) return;
+    if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
     const raw = Array.isArray(data) ? data : (data.products || []);
-    storeData.products = raw.map(normalizeProduct);
+
+    window.storeData = window.storeData || {};
+    storeData.products = typeof normalizeProduct === "function"
+      ? raw.map(normalizeProduct)
+      : raw;
+
     if (typeof saveToLocal === "function") saveToLocal();
-    renderStore();
+    if (typeof renderStore === "function") renderStore();
     if (typeof renderAdminProducts === "function") renderAdminProducts();
-  } catch (_) {}
-}  
+  } catch (err) {
+    console.error("loadProducts error:", err);
+  }
+} 
 } 
 if (typeof loadProducts === "function") loadProducts();
     </script>
